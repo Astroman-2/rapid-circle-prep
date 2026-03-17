@@ -26,6 +26,35 @@ This application follows a **Docs-as-Code** philosophy, treating documentation a
 ### 4. Structured Authoring
 - **DITA XML Integration:** Includes industry-standard XML samples for gRPC and Power Automate, showcasing expertise in topic-based authoring and content reuse.
 
+## 🛠️ Getting Started
+
+### 1. Prerequisites
+- **Node.js** (v16 or higher)
+- **PostgreSQL** (Running locally or via Docker)
+
+### 2. Installation
+```bash
+# Install Backend Dependencies
+npm install
+
+# Install Frontend Dependencies
+cd client && npm install
+```
+
+### 3. Database Setup
+```bash
+npx prisma migrate dev --name init
+```
+
+### 4. Running the App
+```bash
+# Start Backend (from root)
+npm run dev
+
+# Start Frontend (from /client)
+npm start
+```
+
 ## 🚀 Features
 - **Interactive Playbooks:** Professional documentation layout with real-time reaction tracking.
 - **MCQ Scroller:** Knowledge-check module for SAFe Agile and Microsoft Power Automate.

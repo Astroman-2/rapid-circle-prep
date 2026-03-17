@@ -1,0 +1,42 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Topic {
+  id          Int       @id @default(autoincrement())
+  title       String
+  category    String    // 'What You Will Do', 'Looking For', 'Preferred'
+  content     String    @db.Text
+  isRead      Boolean   @default(false)
+  reactions   Reaction[]
+  comments    Comment[]
+}
+
+model MCQ {
+  id          Int      @id @default(autoincrement())
+  question    String
+  options     Json     // Array of choices
+  correctAnswer Int
+  explanation String
+  isCompleted Boolean  @default(false)
+}
+
+model Reaction {
+  id        Int      @id @default(autoincrement())
+  type      String   // 🔥, ❤️, 😮, 👏
+  topicId   Int
+  topic     Topic    @relation(fields: [topicId], references: [id])
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  text      String
+  topicId   Int
+  topic     Topic    @relation(fields: [topicId], references: [id])
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="grpc_library_service_api">
+    <title>gRPC API Reference: Neighborhood Library Service</title>
+    <shortdesc>This reference guide details the Protobuf service definitions and gRPC-web implementation for the Library Management System.</shortdesc>
+    <refbody>
+        <section>
+            <title>Service Definition</title>
+            <codeblock>
+service LibraryService {
+  rpc GetBook(BookRequest) returns (BookResponse);
+  rpc ListBooks(Empty) returns (stream Book);
+}
+            </codeblock>
+        </section>
+        <section>
+            <title>Technical Documentation Strategy</title>
+            <p>Using **Docs-as-Code**, this API documentation is automatically generated from .proto files and integrated into the **Transformation Toolkit** via a CI/CD pipeline.</p>
+        </section>
+    </refbody>
+</reference>
